@@ -1,35 +1,48 @@
-(function($) {
-  $.fn.timeline = function() {
-    var selectors = {
-      id: $(this),
-      item: $(this).find(".timeline-item"),
-      activeClass: "timeline-item--active",
-      img: ".timeline__img"
-    };
-    selectors.item.eq(0).addClass(selectors.activeClass);
-    selectors.id.css("background-image", "url(" + selectors.item.first().find(selectors.img).attr("src") + ")");
+'use strict';
+(function () {
+  var container = document.getElementById('timeline-1');
+  if (!container) return;
+  var items = Array.prototype.slice.call(container.querySelectorAll('.timeline-item'));
+  if (!items.length) return;
+  var current = null;
 
-    var itemLength = selectors.item.length;
-    $(window).scroll(function() {
-      var max, min;
-      var pos = $(this).scrollTop();
-      selectors.item.each(function(i) {
-        min = $(this).offset().top;
-        max = ($(this).height() + $(this).offset().top);
-        var that = $(this)
-        if (i == itemLength - 2 && pos > min + $(this).height() / 2) {
-          selectors.item.removeClass(selectors.activeClass);
-          selectors.id.css("background-image", "url(" + selectors.item.last().find(selectors.img).attr('src') + ")");
-          selectors.item.last().addClass(selectors.activeClass)
-        } else if (pos <= max - 80 && pos >= min) {
-            selectors.id.css("background-image", "url(" + $(this).find(selectors.img).attr('src') + ")");
-            selectors.item.removeClass(selectors.activeClass);
-            $(this).addClass(selectors.activeClass);
-          }
-        
-      });
-    });
-
+  function setActive(item) {
+    if (!item || item === current) return;
+    if (current) current.classList.remove('timeline-item--active');
+    current = item;
+    current.classList.add('timeline-item--active');
+    var img = current.querySelector('.timeline__img');
+    if (img) {
+      var src = img.getAttribute('src');
+      container.style.backgroundImage = 'url("' + src.replace(/["\\]/g, '') + '")';
+    }
   }
-})(jQuery);
-$("#timeline-1").timeline();
+
+  setActive(items[0]);
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    items.forEach(function (item) { observer.observe(item); });
+  } else {
+    container.classList.add('timeline-item--active');
+    items[0].classList.add('timeline-item--active');
+  }
+
+  // Last item may never cross the center band at max scroll; force it there.
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      var doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+        setActive(items[items.length - 1]);
+      }
+    });
+  }, { passive: true });
+})();

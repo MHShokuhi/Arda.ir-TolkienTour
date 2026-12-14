@@ -7,6 +7,10 @@
   max-width: 700px;
   position: relative;
 }
+.timeline__content {
+  width: 100%;
+  min-width: 0;
+}
 .timeline__content-title {
   font-weight: normal;
   font-size: 76px;
@@ -28,7 +32,6 @@
   line-height: 25px;
   direction: rtl;
   text-align: justify;
-  letter-spacing: 1px;
 }
 .timeline__content-date {
   margin: 0;
@@ -63,33 +66,45 @@
   display: flex;
   position: relative;
   transform: translateY(-80px);
+  align-self: flex-start;
+  scroll-margin-top: 40px;
 }
+.timeline-item:focus {
+  outline: none;
+}
+.timeline-item.search-target {
+  outline: 3px solid #04aa6d;
+  outline-offset: 6px;
+}
+/* RTL: odd items sit right (flex-start in RTL column), even items left.
+   Labels sit on the empty side of each item, border facing the item. */
 .timeline-item:before {
   content: attr(data-text);
-  letter-spacing: 1px;
   width: 100%;
   position: absolute;
   color: rgba(255, 255, 255, 1);
   font-size: 18px;
   font-family: 'Lalezar', cursive;
-  border-left: 2px solid rgba(255, 255, 255, 0.5);
+  border-right: 2px solid rgba(255, 255, 255, 0.5);
   top: 70%;
   margin-top: -5px;
-  padding-left: 15px;
+  padding-right: 15px;
   opacity: 0;
-  right: calc(-100% - 56px );
+  right: auto;
+  left: calc(-100% - 56px );
+  text-align: right;
 }
 .timeline-item:nth-child(even) {
   align-self: flex-end;
 }
 .timeline-item:nth-child(even):before {
-  right: auto;
-  text-align: right;
-  left: calc(-100% - 56px );
-  padding-left: 0;
-  border-left: none;
-  border-right: 2px solid rgba(255, 255, 255, 0.5);
-  padding-right: 15px;
+  left: auto;
+  text-align: left;
+  right: calc(-100% - 56px );
+  padding-right: 0;
+  border-right: none;
+  border-left: 2px solid rgba(255, 255, 255, 0.5);
+  padding-left: 15px;
 }
 .timeline-item--active {
   opacity: 1;
@@ -106,12 +121,13 @@
 }
 @media only screen and (max-width: 767px) {
   .timeline-item {
-    align-self: baseline !important;
+    align-self: flex-start !important;
     width: 100%;
     padding: 60px 30px 150px 80px;
   }
   .timeline-item:before {
     left: 10px !important;
+    right: auto !important;
     padding: 0 !important;
     top: 150px;
     text-align: center !important;
@@ -127,7 +143,9 @@
 }
 }
 .timeline__img {
+  display: block;
   max-width: 100%;
+  height: auto;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
 }
 .timeline-container {
@@ -163,7 +181,6 @@
   color: rgba(255, 255, 255, 0.5);
   font-family: 'Lalezar', cursive;
   font-size: 16px;
-  letter-spacing: 1px;
   margin: 20px 0 0 0;
   font-weight: normal;
 }
@@ -265,3 +282,138 @@ footer {
   }
 }
 /* Back to Top */
+/* Search */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.search-bar {
+  position: fixed;
+  top: 16px;
+  inset-inline-start: 16px;
+  z-index: 40;
+  width: min(350px, calc(100% - 32px));
+  font-family: 'Lalezar', cursive;
+}
+.search-form {
+  display: flex;
+  gap: 6px;
+}
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(20, 20, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  outline: none;
+}
+.search-form input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.search-form input:focus-visible {
+  outline: 2px solid #04aa6d;
+  outline-offset: 1px;
+}
+.search-button {
+  flex: none;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(4, 120, 78, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.search-button:hover {
+  background: rgba(4, 140, 92, 1);
+}
+.search-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.search-results {
+  margin: 6px 0 0 0;
+  padding: 6px;
+  list-style: none;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  background: rgba(17, 17, 17, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+.search-results[hidden] {
+  display: none;
+}
+.search-results a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: #fff;
+  text-decoration: none;
+}
+.search-results a:hover,
+.search-results li.search-result--active a {
+  background: rgba(4, 170, 109, 0.35);
+}
+.search-results a:focus-visible {
+  outline: 2px solid #04aa6d;
+  outline-offset: -2px;
+}
+.search-result__title {
+  display: block;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.search-result__year {
+  color: #7ee2b8;
+}
+.search-result__snippet {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+}
+.search-result__empty {
+  padding: 8px 10px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+}
+.search-results mark,
+.timeline mark {
+  background: #ffd54a;
+  color: #111;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+@media only screen and (max-width: 767px) {
+  .search-bar {
+    top: 12px;
+    inset-inline-start: 12px;
+    width: calc(100% - 24px);
+  }
+}
+/* Search */
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item {
+    transition: none;
+    transform: none;
+  }
+  .cd-top {
+    transition: none;
+  }
+}
+/* Reduced motion */
