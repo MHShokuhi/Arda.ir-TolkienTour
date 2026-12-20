@@ -1,0 +1,3 @@
+# Block access to .git and other dotfiles if the site is served by Apache.
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.github

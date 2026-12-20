@@ -2,7 +2,6 @@
 (function () {
   var backTop = document.querySelector('.js-cd-top');
   var bar = document.getElementById('myBar');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ticking = false;
 
   function update() {
@@ -11,7 +10,7 @@
     var y = window.scrollY || doc.scrollTop;
     if (bar) {
       var max = doc.scrollHeight - window.innerHeight;
-      var pct = max > 0 ? (y / max) * 100 : 100;
+      var pct = max > 0 ? (y / max) * 100 : 0;
       if (pct < 0) pct = 0;
       if (pct > 100) pct = 100;
       bar.style.width = pct + '%';
@@ -33,6 +32,7 @@
   if (backTop) {
     backTop.addEventListener('click', function (event) {
       event.preventDefault();
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
   }

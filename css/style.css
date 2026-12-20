@@ -1,4 +1,24 @@
 /* Timeline */
+body {
+  font-family: 'Lalezar', Tahoma, sans-serif;
+  line-height: 1;
+  background: #262626;
+}
+.skip-link {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: #111;
+  color: #fff;
+  border-radius: 6px;
+  transform: translateY(-150%);
+  transition: transform .2s;
+}
+.skip-link:focus {
+  transform: none;
+}
 .timeline {
   display: flex;
   margin: 0 auto;
@@ -12,22 +32,22 @@
   min-width: 0;
 }
 .timeline__content-title {
+  position: relative;
+  z-index: 1;
   font-weight: normal;
   font-size: 76px;
   margin: -10px 0 0 0;
-  transition: .4s;
   padding: 0 10px;
   box-sizing: border-box;
-  font-family: 'Lalezar', cursive;
   color: #fff;
   text-shadow: 2px 2px 6px black; 
+  transition: transform .4s;
 }
 .timeline__content-desc {
   margin: 0;
   font-size: 20px;
   box-sizing: border-box;
-  color: rgba(255, 255, 255, 0.7);
-  font-family: 'Lalezar', cursive;
+  color: rgba(255, 255, 255, 0.85);
   font-weight: normal;
   line-height: 25px;
   direction: rtl;
@@ -37,8 +57,7 @@
   margin: 0;
   padding-top: 1em;
   font-size: 18px;
-  color: rgba(255, 255, 255, 0.7);
-  font-family: 'Lalezar', cursive;
+  color: rgba(255, 255, 255, 0.85);
   font-weight: normal;
   direction: rtl;
 }
@@ -58,8 +77,6 @@
 }
 .timeline-item {
   padding: 60px 0;
-  opacity: .3;
-  filter: blur(2px);
   transition: .5s;
   box-sizing: border-box;
   width: calc(50% - 40px);
@@ -67,16 +84,18 @@
   position: relative;
   transform: translateY(-80px);
   align-self: flex-start;
-  scroll-margin-top: 40px;
+  scroll-margin-top: 64px;
 }
-.timeline-item:focus {
-  outline: none;
-}
-.timeline-item.search-target {
-  outline: 3px solid #04aa6d;
+.timeline-item:focus,
+.timeline__content-title:focus {
+  outline: 3px solid #ffd54a;
   outline-offset: 6px;
 }
-/* RTL: odd items sit right (flex-start in RTL column), even items left.
+.timeline-item.search-target {
+  outline: 3px solid #ffd54a;
+  outline-offset: 6px;
+}
+/* RTL: odd items sit left (flex-end in RTL column), even items right.
    Labels sit on the empty side of each item, border facing the item. */
 .timeline-item:before {
   content: attr(data-text);
@@ -84,7 +103,6 @@
   position: absolute;
   color: rgba(255, 255, 255, 1);
   font-size: 18px;
-  font-family: 'Lalezar', cursive;
   border-right: 2px solid rgba(255, 255, 255, 0.5);
   top: 70%;
   margin-top: -5px;
@@ -94,10 +112,10 @@
   left: calc(-100% - 56px );
   text-align: right;
 }
-.timeline-item:nth-child(even) {
+.timeline-item:nth-child(odd) {
   align-self: flex-end;
 }
-.timeline-item:nth-child(even):before {
+.timeline-item:nth-child(odd):before {
   left: auto;
   text-align: left;
   right: calc(-100% - 56px );
@@ -107,9 +125,7 @@
   padding-left: 15px;
 }
 .timeline-item--active {
-  opacity: 1;
   transform: translateY(0);
-  filter: blur(0px);
 }
 .timeline-item--active:before {
   top: 50%;
@@ -117,7 +133,7 @@
   opacity: 1;
 }
 .timeline-item--active .timeline__content-title {
-  margin: -50px 0 20px 0;
+  transform: translateY(-40px);
 }
 @media only screen and (max-width: 767px) {
   .timeline-item {
@@ -147,13 +163,24 @@
   max-width: 100%;
   height: auto;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+  opacity: .35;
+  transition: opacity .5s;
+}
+.timeline-item--active .timeline__img {
+  opacity: 1;
 }
 .timeline-container {
   width: 100%;
   position: relative;
   padding: 80px 0;
+  background-color: #1f1f1f;
   background-attachment: fixed;
   background-size: cover;
+}
+@media only screen and (max-width: 767px) {
+  .timeline-container {
+    background-attachment: scroll;
+  }
 }
 .timeline-container:before {
   position: absolute;
@@ -173,13 +200,11 @@
 .timeline-header__title {
   color: #fff;
   font-size: 70px;
-  font-family: 'Lalezar', cursive;
   font-weight: normal;
   margin: 0;
 }
 .timeline-header__subtitle {
-  color: rgba(255, 255, 255, 0.5);
-  font-family: 'Lalezar', cursive;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 16px;
   margin: 20px 0 0 0;
   font-weight: normal;
@@ -205,7 +230,6 @@ footer {
   padding: 20px 0;
   text-align: center;
   background: #333;
-  font-family: 'Lalezar', cursive;
 }
 .credit {
   padding: 10px 0;
@@ -213,7 +237,6 @@ footer {
   background-color: #333;
   color: #fff;
   font-size: 0.8rem;
-  font-family: 'Lalezar', cursive;
 }
 .credit a {
 	color: #fff;
@@ -221,9 +244,6 @@ footer {
 @media only screen and (max-width: 767px) {
   footer {
     padding: 10px 0;
-  }
-  footer h1 {
-    font-size: 2.4rem;
   }
 }
 /* Footer */
@@ -236,8 +256,7 @@ footer {
   bottom: 40px;
   right: 20px;
   z-index: 20;
-  -webkit-box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
-          box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
   /* image replacement properties */
   overflow: hidden;
   text-indent: 100%;
@@ -245,13 +264,11 @@ footer {
   background: rgba(68, 68, 68, 0.8) url(../img/cd-top-arrow.svg) no-repeat center 50%;
   visibility: hidden;
   opacity: 0;
-  -webkit-transition: opacity .3s 0s, visibility 0s .3s, background-color .3s 0s;
   transition: opacity .3s 0s, visibility 0s .3s, background-color .3s 0s;
 }
 .cd-top.cd-top--show,
 .cd-top.cd-top--fade-out,
 .cd-top:hover {
-  -webkit-transition: opacity .3s 0s, visibility 0s 0s, background-color .3s 0s;
   transition: opacity .3s 0s, visibility 0s 0s, background-color .3s 0s;
 }
 .cd-top.cd-top--show {
@@ -300,7 +317,6 @@ footer {
   inset-inline-start: 16px;
   z-index: 40;
   width: min(350px, calc(100% - 32px));
-  font-family: 'Lalezar', cursive;
 }
 .search-form {
   display: flex;
@@ -354,9 +370,6 @@ footer {
   border-radius: 6px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
-.search-results[hidden] {
-  display: none;
-}
 .search-results a {
   display: block;
   padding: 8px 10px;
@@ -386,12 +399,6 @@ footer {
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.75);
 }
-.search-result__empty {
-  padding: 8px 10px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 15px;
-}
-.search-results mark,
 .timeline mark {
   background: #ffd54a;
   color: #111;
@@ -408,12 +415,16 @@ footer {
 /* Search */
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .timeline-item {
-    transition: none;
-    transform: none;
-  }
+  .timeline-item,
+  .timeline__img,
+  .timeline__content-title,
+  .timeline-item:before,
+  .skip-link,
   .cd-top {
     transition: none;
+  }
+  .timeline-item {
+    transform: none;
   }
 }
 /* Reduced motion */
