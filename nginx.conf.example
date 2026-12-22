@@ -1,0 +1,30 @@
+# Example nginx server block for the Tolkien Tour static site.
+# Adjust server_name, root and TLS to your setup.
+
+server {
+    listen 80;
+    server_name arda.ir;
+    root /var/www/arda.ir/tolkientour;
+    index index.html;
+
+    # Block dotfiles (.git, .github, ...)
+    location ~ /\. {
+        deny all;
+    }
+
+    # HTML always revalidates
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # CSS/JS are immutable: index.html references them with ?v= that must be
+    # bumped on deploy (see README).
+    location ~* \.(css|js)$ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # Images and fonts
+    location ~* \.(webp|png|jpe?g|svg|ico|woff2)$ {
+        add_header Cache-Control "public, max-age=2592000";
+    }
+}

@@ -33,6 +33,7 @@ Add the WebP to `img/` with a descriptive name: year + short label, e.g. `1937-H
 
 No build step: the site is plain static files.
 
-- Upload only tracked files (e.g. `git archive`), never the `.git` directory. The included `.htaccess` also blocks `/.git` and `/.github` on Apache.
+- Upload only tracked files (e.g. `git archive`), never the `.git` directory. The included `.htaccess` also blocks `/.git` and `/.github` on Apache; on nginx use the `nginx.conf.example` snippet instead (`.htaccess` is ignored there).
 - `css/index.php`, `js/index.php` and `img/index.php` (`<?php // Silence is golden.`) suppress directory listings on PHP/Apache hosts; they can be deleted on hosts without PHP.
 - `og:url` and `og:image` in `index.html` are hardcoded to `https://arda.ir/tolkientour/`; update them if the site is hosted elsewhere.
+- When deploying changed CSS or JS, bump the `?v=` query on the `css/*.css` and `js/*.js` references in `index.html` (e.g. `?v=20261222` → the deploy date). `.htaccess` marks those files `immutable` for a year, so visitors keep the old copy until the URL changes.

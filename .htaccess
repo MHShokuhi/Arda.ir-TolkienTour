@@ -1,3 +1,17 @@
 # Block access to .git and other dotfiles if the site is served by Apache.
 RedirectMatch 404 /\.git
 RedirectMatch 404 /\.github
+
+# Cache policy: HTML always revalidates; CSS/JS are immutable because
+# index.html references them with a ?v= version that must be bumped on deploy.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
