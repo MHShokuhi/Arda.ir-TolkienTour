@@ -86,8 +86,8 @@ body {
   align-self: flex-start;
   scroll-margin-top: 64px;
 }
-.timeline-item:focus,
-.timeline__content-title:focus {
+.timeline-item:focus-visible,
+.timeline__content-title:focus-visible {
   outline: 3px solid #ffd54a;
   outline-offset: 6px;
 }

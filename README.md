@@ -7,7 +7,7 @@ Timeline code is based on [Mert Cukuren](https://codepen.io/knyttneve/pen/bgvmma
 
 Back to top button is based on Claudia Romano work at https://github.com/CodyHouse/back-to-top
 
-Using [Lalezar](https://fonts.google.com/specimen/Lalezar) font by [Borna Izadpanah](https://github.com/BornaIz)
+Using [Lalezar](https://fonts.google.com/specimen/Lalezar) font by [Borna Izadpanah](https://github.com/BornaIz), self-hosted in `fonts/` (SIL OFL 1.1, see `fonts/OFL.txt`)
 
 **All rights of images used belong to Tolkien Estate or their respective owners, reproduced here under Fair Use for nonprofit educational purpose only**
 
